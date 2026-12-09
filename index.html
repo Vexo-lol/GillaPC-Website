@@ -1,1 +1,57 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GillaPC — Enter Another World</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090a0f;color:#fff;font-family:Arial,sans-serif}
+nav{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+nav a{color:#aaa;text-decoration:none;margin-left:25px}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;padding:80px 12%;background:radial-gradient(ellipse at 80% 50%,#24204b 0%,transparent 55%)}
+.tag{color:#a49aff;letter-spacing:3px;font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(55px,10vw,105px);letter-spacing:-5px;line-height:.95}
+.hero p{color:#aaa;max-width:480px;line-height:1.8;margin:25px 0}
+.btn{display:inline-block;background:#7965ff;color:white;padding:17px 30px;border-radius:8px;text-decoration:none;font-weight:bold;width:max-content}
+section{padding:85px 12%}
+h2{font-size:35px;margin-bottom:20px}
+.desc{color:#999;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:35px}
+.card{background:#14151d;border:1px solid #252631;padding:28px;border-radius:12px}
+.card h3{margin-bottom:12px}
+.card p{color:#999;line-height:1.7;font-size:14px}
+footer{padding:35px;text-align:center;color:#666;border-top:1px solid #222}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">GillaPC<span style="color:#8875ff">.</span></div>
+<div><a href="#features">Features</a><a href="#download">Download</a></div>
+</nav>
+<header class="hero">
+<div class="tag">WELCOME TO GILLAPC</div>
+<h1>ENTER<br>ANOTHER<br><span style="color:#8875ff">WORLD.</span></h1>
+<p>Explore GillaPC. Discover a new experience, play with friends, and create unforgettable moments.</p>
+<a class="btn" href="#download">Explore GillaPC →</a>
+</header>
+<section id="features">
+<h2>Built for the experience.</h2>
+<p class="desc">Discover what makes GillaPC special.</p>
+<div class="cards">
+<div class="card"><h3>🌍 Explore</h3><p>Discover your world and experience something new.</p></div>
+<div class="card"><h3>👥 Multiplayer</h3><p>Play together with your friends.</p></div>
+<div class="card"><h3>🎮 PC Gaming</h3><p>Made for desktop gaming.</p></div>
+</div>
+</section>
+<section id="download">
+<h2>Ready to enter?</h2>
+<p class="desc">Get GillaPC and start your adventure.</p>
+<br>
+<a class="btn" href="#" onclick="alert('Download coming soon!');return false;">Download GillaPC</a>
+</section>
+<footer>© 2026 GillaPC. All rights reserved.</footer>
+</body>
+</html>
