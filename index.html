@@ -4,54 +4,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GillaPC — Enter Another World</title>
+<meta name="theme-color" content="#090a0f">
+<title>GillaPC — Play Together</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090a0f;color:#fff;font-family:Arial,sans-serif}
-nav{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-nav a{color:#aaa;text-decoration:none;margin-left:25px}
-.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;padding:80px 12%;background:radial-gradient(ellipse at 80% 50%,#24204b 0%,transparent 55%)}
-.tag{color:#a49aff;letter-spacing:3px;font-size:12px;margin-bottom:25px}
-h1{font-size:clamp(55px,10vw,105px);letter-spacing:-5px;line-height:.95}
-.hero p{color:#aaa;max-width:480px;line-height:1.8;margin:25px 0}
-.btn{display:inline-block;background:#7965ff;color:white;padding:17px 30px;border-radius:8px;text-decoration:none;font-weight:bold;width:max-content}
-section{padding:85px 12%}
-h2{font-size:35px;margin-bottom:20px}
-.desc{color:#999;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:35px}
-.card{background:#14151d;border:1px solid #252631;padding:28px;border-radius:12px}
-.card h3{margin-bottom:12px}
-.card p{color:#999;line-height:1.7;font-size:14px}
-footer{padding:35px;text-align:center;color:#666;border-top:1px solid #222}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090a0f;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #25252d;
+    background: #090a0f;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: #9585ff;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 12%;
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            #292052 0%,
+            transparent 55%
+        );
+}
+
+.tag {
+    color: #a49aff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 105px);
+    letter-spacing: -5px;
+    line-height: .95;
+}
+
+.hero p {
+    color: #aaa;
+    max-width: 500px;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #7965ff;
+    color: white;
+    padding: 17px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    width: max-content;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: #9585ff;
+    transform: translateY(-2px);
+}
+
+section {
+    padding: 85px 12%;
+}
+
+h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.desc {
+    color: #999;
+    line-height: 1.8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.card {
+    background: #14151d;
+    border: 1px solid #252631;
+    padding: 28px;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: #7965ff;
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #999;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* Lighting warning */
+
+.warning {
+    margin-top: 35px;
+    padding: 24px;
+    background: #211b0d;
+    border: 1px solid #72551c;
+    border-radius: 12px;
+}
+
+.warning h3 {
+    color: #ffc75e;
+    margin-bottom: 12px;
+}
+
+.warning p {
+    color: #d2c5a7;
+    line-height: 1.8;
+}
+
+.key {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 5px;
+    background: #35302a;
+    border: 1px solid #76664b;
+    color: white;
+    font-weight: bold;
+}
+
+/* Download section */
+
+#download {
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            #211b48 0%,
+            transparent 65%
+        );
+}
+
+.download-box {
+    margin-top: 30px;
+    padding: 35px;
+    background: #14151d;
+    border: 1px solid #302b50;
+    border-radius: 15px;
+}
+
+.download-box p {
+    color: #999;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.version {
+    color: #a49aff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* Footer */
+
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    color: #666;
+    border-top: 1px solid #222;
+    background: #050509;
+}
+
+.ascii-logo {
+    margin: 35px auto 0;
+    max-width: 100%;
+    overflow-x: auto;
+    text-align: left;
+    display: inline-block;
+}
+
+.ascii-logo pre {
+    font-family: "Courier New", monospace;
+    font-size: 8px;
+    line-height: 1.1;
+    white-space: pre;
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 20px 5%;
+    }
+
+    nav a {
+        margin-left: 12px;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .hero {
+        padding: 70px 7%;
+    }
+
+    .ascii-logo pre {
+        font-size: 5px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <nav>
-<div class="logo">GillaPC<span style="color:#8875ff">.</span></div>
-<div><a href="#features">Features</a><a href="#download">Download</a></div>
+    <div class="logo">
+        GillaPC<span style="color:#8875ff">.</span>
+    </div>
+
+    <div>
+        <a href="#features">Features</a>
+        <a href="#warning">Warning</a>
+        <a href="#download">Download</a>
+    </div>
 </nav>
+
 <header class="hero">
-<div class="tag">WELCOME TO GILLAPC</div>
-<h1>ENTER<br>ANOTHER<br><span style="color:#8875ff">WORLD.</span></h1>
-<p>Explore GillaPC. Discover a new experience, play with friends, and create unforgettable moments.</p>
-<a class="btn" href="#download">Explore GillaPC →</a>
+
+    <div class="tag">
+        A COMMUNITY-MADE PC PORT
+    </div>
+
+    <h1>
+        GILLA<br>
+        <span style="color:#8875ff">PC.</span>
+    </h1>
+
+    <p>
+        Experience Gilla VR on PC.
+        Explore, play with friends, and enjoy
+        multiplayer gameplay from your desktop.
+    </p>
+
+    <a class="btn" href="#download">
+        Download GillaPC →
+    </a>
+
 </header>
+
 <section id="features">
-<h2>Built for the experience.</h2>
-<p class="desc">Discover what makes GillaPC special.</p>
-<div class="cards">
-<div class="card"><h3>🌍 Explore</h3><p>Discover your world and experience something new.</p></div>
-<div class="card"><h3>👥 Multiplayer</h3><p>Play together with your friends.</p></div>
-<div class="card"><h3>🎮 PC Gaming</h3><p>Made for desktop gaming.</p></div>
-</div>
+
+    <h2>Built for the experience.</h2>
+
+    <p class="desc">
+        GillaPC brings the Gilla VR experience
+        to desktop players.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌍 Explore</h3>
+            <p>
+                Explore the Gilla world
+                from your PC.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>👥 Multiplayer</h3>
+            <p>
+                Join your friends and
+                experience multiplayer together.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🖥️ PC Support</h3>
+            <p>
+                Play using your desktop
+                with PC controls.
+            </p>
+        </div>
+
+    </div>
+
 </section>
+
+<section id="warning">
+
+    <h2>Before you play...</h2>
+
+    <div class="warning">
+
+        <h3>⚠️ Lighting Warning</h3>
+
+        <p>
+            The lighting in the current build can be
+            quite dark. This is a known issue.
+            If you are having trouble seeing,
+            press <span class="key">L</span>
+            on your keyboard to turn on your flashlight.
+        </p>
+
+    </div>
+
+</section>
+
 <section id="download">
-<h2>Ready to enter?</h2>
-<p class="desc">Get GillaPC and start your adventure.</p>
-<br>
-<a class="btn" href="#" onclick="alert('Download coming soon!');return false;">Download GillaPC</a>
+
+    <h2>Ready to enter?</h2>
+
+    <p class="desc">
+        Get GillaPC and start playing.
+    </p>
+
+    <div class="download-box">
+
+        <div class="version">
+            VERSION 1.0.0
+        </div>
+
+        <h3>GillaPC for Windows</h3>
+
+        <br>
+
+        <p>
+            Download the GillaPC build.
+            Extract the ZIP and launch the game
+            using its executable.
+        </p>
+
+        <a
+            class="btn"
+            href="https://github.com/Vexo-lol/Gilla-PC-by-vexo/releases/download/v1.0.0/GillaPC-Build.zip"
+        >
+            Download GillaPC ↓
+        </a>
+
+    </div>
+
 </section>
-<footer>© 2026 GillaPC. All rights reserved.</footer>
+
+<footer>
+
+    <p>GillaPC © 2026</p>
+
+    <p style="margin-top:10px">
+        A community-made PC port of Gilla VR.
+    </p>
+
+    <!-- YOUR COLORED ASCII LOGO GOES HERE -->
+    <div class="ascii-logo">
+        <pre>
+YOUR GILLAPC ASCII LOGO GOES HERE
+        </pre>
+    </div>
+
+</footer>
+
 </body>
 </html>
