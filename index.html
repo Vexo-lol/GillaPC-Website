@@ -4,326 +4,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07100d">
-<title>GillaPC — Christmas Update</title>
+<meta name="theme-color" content="#08130f">
+<title>GillaPC — Christmas Edition</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-body{
-    min-height:100vh;
-    min-height:100svh;
-    overflow:hidden;
+:root {
+    --green: #4dc58a;
+    --red: #dc4654;
+    --gold: #edc77b;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #08130f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BACKGROUND */
+
+.scene {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
     background:
-    radial-gradient(ellipse at 50% 40%,#193e2b,transparent 55%),
-    linear-gradient(145deg,#07100d,#101a16 60%,#160b10);
-    color:white;
-    font-family:Arial,sans-serif;
+        radial-gradient(ellipse at 78% 48%, #16452e 0%, transparent 43%),
+        radial-gradient(ellipse at 15% 90%, #34151d 0%, transparent 43%),
+        linear-gradient(130deg, #07100d, #10251a 55%, #09140f);
 }
 
-.background{
-    position:fixed;
-    inset:0;
-    overflow:hidden;
-    pointer-events:none;
-    background:
-    radial-gradient(ellipse at 10% 90%,#35151c55,transparent 40%);
+.ambient {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .18;
+    animation: ambient 10s ease-in-out infinite alternate;
 }
 
-.glow{
-    position:absolute;
-    width:500px;
-    height:500px;
-    border-radius:50%;
-    filter:blur(120px);
-    opacity:.16;
-    animation:glowmove 10s infinite alternate;
+.ambient.a {
+    background: #dc4654;
+    top: -300px;
+    left: -100px;
 }
 
-.glow.one{background:#d83c4d;top:-250px;left:-150px}
-.glow.two{background:#37b875;bottom:-300px;right:-100px;animation-delay:-5s}
-
-@keyframes glowmove{
-    to{transform:translate(70px,50px)}
+.ambient.b {
+    background: #36bc78;
+    bottom: -300px;
+    right: 10%;
+    animation-delay: -5s;
 }
 
-.snow{
-    position:absolute;
-    inset:0;
+@keyframes ambient {
+    to { transform: translate(80px, 50px); }
 }
 
-.snow span{
-    position:absolute;
-    top:-30px;
-    color:white;
-    opacity:.55;
-    animation:fall linear infinite;
+/* SNOW */
+
+.snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 }
 
-.snow span:nth-child(1){left:5%;animation-duration:13s}
-.snow span:nth-child(2){left:15%;animation-duration:19s;animation-delay:-7s}
-.snow span:nth-child(3){left:25%;animation-duration:15s;animation-delay:-3s}
-.snow span:nth-child(4){left:37%;animation-duration:21s;animation-delay:-12s}
-.snow span:nth-child(5){left:47%;animation-duration:14s;animation-delay:-4s}
-.snow span:nth-child(6){left:58%;animation-duration:18s;animation-delay:-9s}
-.snow span:nth-child(7){left:68%;animation-duration:16s;animation-delay:-2s}
-.snow span:nth-child(8){left:78%;animation-duration:20s;animation-delay:-11s}
-.snow span:nth-child(9){left:88%;animation-duration:15s;animation-delay:-5s}
-.snow span:nth-child(10){left:96%;animation-duration:17s;animation-delay:-8s}
-
-@keyframes fall{
-    to{transform:translateY(110vh) translateX(65px) rotate(180deg)}
+.snow i {
+    position: absolute;
+    top: -30px;
+    color: #fff;
+    font-style: normal;
+    opacity: .5;
+    animation: snowfall linear infinite;
 }
 
-.lights{
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    display:flex;
-    justify-content:space-around;
+.snow i:nth-child(1) { left: 5%; animation-duration: 13s; }
+.snow i:nth-child(2) { left: 15%; animation-duration: 18s; animation-delay: -5s; }
+.snow i:nth-child(3) { left: 25%; animation-duration: 14s; animation-delay: -2s; }
+.snow i:nth-child(4) { left: 37%; animation-duration: 20s; animation-delay: -9s; }
+.snow i:nth-child(5) { left: 49%; animation-duration: 16s; animation-delay: -4s; }
+.snow i:nth-child(6) { left: 60%; animation-duration: 19s; animation-delay: -11s; }
+.snow i:nth-child(7) { left: 70%; animation-duration: 15s; animation-delay: -3s; }
+.snow i:nth-child(8) { left: 81%; animation-duration: 21s; animation-delay: -8s; }
+.snow i:nth-child(9) { left: 92%; animation-duration: 14s; animation-delay: -6s; }
+
+@keyframes snowfall {
+    to { transform: translate(45px, 110vh) rotate(240deg); }
 }
 
-.bulb{
-    width:9px;
-    height:14px;
-    margin-top:17px;
-    border-radius:50%;
-    background:var(--color);
-    box-shadow:0 0 12px var(--color),0 0 28px var(--color);
-    animation:twinkle 2s infinite alternate;
-    animation-delay:var(--delay);
+/* CHRISTMAS LIGHTS */
+
+.lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-around;
 }
 
-@keyframes twinkle{
-    from{opacity:.5}
-    to{opacity:1;filter:brightness(1.5)}
+.lights::before {
+    content: "";
+    position: absolute;
+    width: 104%;
+    left: -2%;
+    top: -20px;
+    height: 50px;
+    border-bottom: 1px solid #ffffff35;
+    border-radius: 0 0 50% 50%;
 }
 
-header{
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    padding:32px 7%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    z-index:5;
+.bulb {
+    width: 9px;
+    height: 13px;
+    margin-top: 16px;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: 0 0 12px var(--color), 0 0 25px var(--color);
+    animation: twinkle 2s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
 }
 
-.logo{
-    font-size:23px;
-    font-weight:900;
-    letter-spacing:-1px;
+@keyframes twinkle {
+    from { opacity: .45; }
+    to { opacity: 1; filter: brightness(1.6); }
 }
 
-.logo span{color:#e34450}
+/* HEADER */
 
-.header-label{
-    padding:9px 15px;
-    border:1px solid #ffffff22;
-    background:#ffffff09;
-    border-radius:30px;
-    color:#d8e8dc;
-    font-size:10px;
-    font-weight:bold;
-    letter-spacing:2px;
+header {
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 29px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-main{
-    position:relative;
-    z-index:2;
-    min-height:100vh;
-    min-height:100svh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:120px 20px 85px;
+.logo {
+    font-size: 25px;
+    font-weight: 950;
+    letter-spacing: -1.5px;
 }
 
-.content{
-    width:100%;
-    max-width:850px;
-    animation:appear 1s ease both;
+.logo span { color: var(--red); }
+
+.season-tag {
+    border: 1px solid #ffffff24;
+    background: #ffffff0b;
+    padding: 10px 17px;
+    border-radius: 30px;
+    color: #e5c989;
+    font-size: 10px;
+    letter-spacing: 2px;
+    backdrop-filter: blur(12px);
 }
 
-@keyframes appear{
-    from{opacity:0;transform:translateY(25px)}
-    to{opacity:1;transform:translateY(0)}
+/* MAIN */
+
+main {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 120px 10% 80px;
 }
 
-.eyebrow{
-    color:#edc77b;
-    font-size:11px;
-    font-weight:bold;
-    letter-spacing:4px;
-    margin-bottom:30px;
+.hero {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    animation: entrance 1s ease both;
 }
 
-h1{
-    font-size:clamp(76px,13vw,145px);
-    font-weight:950;
-    letter-spacing:-.085em;
-    line-height:.87;
-    text-shadow:0 10px 60px #0008;
+@keyframes entrance {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.white{color:#f6f7f1}
-
-.red{
-    color:#e34450;
-    text-shadow:0 0 65px #e3445040;
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
 }
 
-.subtitle{
-    max-width:470px;
-    margin:30px auto 0;
-    color:#b0beb5;
-    font-size:16px;
-    line-height:1.85;
+.eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
 }
 
-.updates{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:30px;
+h1 {
+    font-size: clamp(76px, 10vw, 132px);
+    font-weight: 950;
+    line-height: .84;
+    letter-spacing: -.09em;
 }
 
-.update{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:10px 13px;
-    background:#ffffff09;
-    border:1px solid #ffffff16;
-    border-radius:6px;
-    color:#c8d6cd;
-    font-size:11px;
+h1 .first {
+    color: #f6f6ef;
 }
 
-.update i{
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    background:#55bd83;
-    box-shadow:0 0 8px #55bd83;
+h1 .second {
+    color: var(--red);
+    text-shadow: 0 0 55px #dc465433;
 }
 
-.download{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:16px;
-    margin-top:38px;
-    min-width:245px;
-    padding:20px 32px;
-    color:white;
-    background:linear-gradient(135deg,#e34b57,#ae273a);
-    border:1px solid #ff8289;
-    border-radius:8px;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:900;
-    letter-spacing:1px;
-    box-shadow:0 8px 35px #dc3c4d44;
-    transition:.25s ease;
+.description {
+    margin-top: 27px;
+    max-width: 390px;
+    color: #b8c7bd;
+    font-size: 15px;
+    line-height: 1.9;
 }
 
-.download:hover{
-    transform:translateY(-5px) scale(1.025);
-    background:linear-gradient(135deg,#f05d67,#c43247);
-    box-shadow:0 15px 45px #dc3c4d70;
+/* DOWNLOAD */
+
+.download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 35px;
+    padding: 20px 27px;
+    min-width: 250px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #e74d5b, #b72d40);
+    border: 1px solid #ff8290;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    box-shadow: 0 10px 35px #c3344645;
+    transition: .25s ease;
 }
 
-.arrow{
-    font-size:19px;
-    transition:transform .2s;
+.download:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #f35b68, #c9364b);
+    box-shadow: 0 16px 45px #e3445066;
 }
 
-.download:hover .arrow{transform:translateY(4px)}
-
-.download-note{
-    margin-top:16px;
-    font-size:10px;
-    color:#809087;
-    letter-spacing:1px;
+.download .arrow {
+    font-size: 22px;
+    transition: transform .2s;
 }
 
-.ornament{
-    position:absolute;
-    width:95px;
-    height:95px;
-    border:1px solid #ffffff19;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#ffffff16,#ffffff03 65%);
-    animation:float 7s ease-in-out infinite;
+.download:hover .arrow {
+    transform: translateY(4px);
 }
 
-.ornament.left{
-    left:9%;
-    bottom:15%;
-    border-color:#d94b5540;
+.file-info {
+    margin-top: 15px;
+    color: #899a8f;
+    font-size: 10px;
+    letter-spacing: 1.5px;
 }
 
-.ornament.right{
-    right:10%;
-    top:20%;
-    width:65px;
-    height:65px;
-    border-color:#54bc8140;
-    animation-delay:-3s;
+/* CHRISTMAS TREE */
+
+.tree {
+    position: absolute;
+    right: 8%;
+    bottom: 4%;
+    height: min(560px, 75vh);
+    width: 390px;
+    opacity: .9;
+    animation: treefloat 7s ease-in-out infinite;
 }
 
-.ornament::before{
-    content:"";
-    position:absolute;
-    width:16px;
-    height:10px;
-    background:#c7aa67;
-    left:39px;
-    top:-8px;
-    border-radius:3px;
+@keyframes treefloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
-.ornament.right::before{left:24px}
-
-@keyframes float{
-    50%{transform:translateY(-18px) rotate(8deg)}
+.tree-glow {
+    position: absolute;
+    width: 360px;
+    height: 460px;
+    background: #45c98420;
+    filter: blur(85px);
+    border-radius: 50%;
+    bottom: 30px;
 }
 
-.bottom{
-    position:absolute;
-    bottom:25px;
-    left:0;
-    width:100%;
-    text-align:center;
-    color:#73847a;
-    font-size:10px;
-    letter-spacing:3px;
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 12px 15px #0008);
+    border-radius: 10px;
+    clip-path: polygon(50% 0, 0 100%, 100% 100%);
 }
 
-@media(max-width:600px){
-    header{padding:25px 6%}
-    .logo{font-size:20px}
-    .header-label{font-size:8px;padding:8px 10px}
-    h1{letter-spacing:-.075em}
-    .subtitle{font-size:14px}
-    .updates{max-width:330px;margin:25px auto 0}
-    .update{font-size:10px}
-    .ornament.left{left:-35px;bottom:12%}
-    .ornament.right{right:-20px;top:17%}
-    .download{padding:19px 25px}
+.layer-one {
+    bottom: 70px;
+    width: 360px;
+    height: 270px;
+    background: linear-gradient(120deg, #164b31, #236f42 50%, #103c29);
 }
 
-@media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-        animation-duration:.01ms!important;
-        animation-iteration-count:1!important;
-        transition-duration:.01ms!important;
+.layer-two {
+    bottom: 205px;
+    width: 305px;
+    height: 240px;
+    background: linear-gradient(120deg, #1c633e, #287b4a 55%, #174b32);
+}
+
+.layer-three {
+    bottom: 325px;
+    width: 225px;
+    height: 195px;
+    background: linear-gradient(120deg, #256f48, #388e58 60%, #1a5c3a);
+}
+
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 23px);
+    width: 46px;
+    height: 105px;
+    background: linear-gradient(90deg, #57351e, #96633a, #402619);
+    border-radius: 4px;
+}
+
+.star {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffdf85;
+    font-size: 52px;
+    text-shadow: 0 0 18px #ffca65, 0 0 45px #ffca65;
+    animation: starshine 3s ease-in-out infinite alternate;
+}
+
+@keyframes starshine {
+    to { text-shadow: 0 0 30px #ffca65, 0 0 65px #ffca65; }
+}
+
+.ball {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: 0 0 13px var(--color);
+    z-index: 2;
+}
+
+.ball.b1 { top: 220px; left: 75px; }
+.ball.b2 { top: 310px; left: 240px; }
+.ball.b3 { top: 365px; left: 105px; }
+.ball.b4 { top: 410px; left: 275px; }
+.ball.b5 { top: 175px; left: 260px; }
+.ball.b6 { top: 275px; left: 155px; }
+.ball.b7 { top: 445px; left: 165px; }
+
+.blink {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #ffdf85;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ffdf85;
+    z-index: 3;
+}
+
+.blink.b1 { top: 260px; left: 180px; }
+.blink.b2 { top: 335px; left: 200px; }
+.blink.b3 { top: 390px; left: 215px; }
+.blink.b4 { top: 200px; left: 140px; }
+
+.ground {
+    position: absolute;
+    bottom: -20px;
+    left: -20%;
+    width: 145%;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(#d9e5dc, #7eaa94);
+    filter: blur(12px);
+    opacity: .25;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    .tree {
+        right: -135px;
+        opacity: .35;
+        transform: scale(.8);
+        transform-origin: bottom right;
+    }
+
+    main {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .hero {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: clamp(70px, 13vw, 105px);
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 25px 6%;
+    }
+
+    .logo { font-size: 21px; }
+
+    .season-tag {
+        font-size: 8px;
+        padding: 9px 11px;
+        letter-spacing: 1px;
+    }
+
+    h1 { letter-spacing: -.075em; }
+
+    .description {
+        font-size: 14px;
+        max-width: 310px;
+    }
+
+    .download {
+        width: 100%;
+        max-width: 285px;
+    }
+
+    .tree {
+        right: -190px;
+        opacity: .23;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
 </style>
@@ -331,16 +474,14 @@ h1{
 
 <body>
 
-<div class="background">
-    <div class="glow one"></div>
-    <div class="glow two"></div>
+<div class="scene">
+    <div class="ambient a"></div>
+    <div class="ambient b"></div>
 
     <div class="snow">
-        <span>❄</span><span>❅</span>
-        <span>❄</span><span>❅</span>
-        <span>❄</span><span>❅</span>
-        <span>❄</span><span>❅</span>
-        <span>❄</span><span>❅</span>
+        <i>❄</i><i>❅</i><i>❄</i>
+        <i>❅</i><i>❄</i><i>❅</i>
+        <i>❄</i><i>❅</i><i>❄</i>
     </div>
 
     <div class="lights">
@@ -353,57 +494,74 @@ h1{
         <span class="bulb" style="--color:#e65b60;--delay:.2s"></span>
         <span class="bulb" style="--color:#e9c66c;--delay:.6s"></span>
         <span class="bulb" style="--color:#5cc58b;--delay:1.1s"></span>
-        <span class="bulb" style="--color:#e65b60;--delay:.4s"></span>
     </div>
 </div>
 
 <header>
     <div class="logo">GillaPC<span>.</span></div>
-    <div class="header-label">✦ CHRISTMAS UPDATE</div>
+    <div class="season-tag">✦ CHRISTMAS EDITION</div>
 </header>
 
-<div class="ornament left"></div>
-<div class="ornament right"></div>
+<!-- DECORATIVE TREE -->
+
+<div class="tree" aria-hidden="true">
+    <div class="tree-glow"></div>
+    <div class="star">★</div>
+
+    <div class="tree-layer layer-three"></div>
+    <div class="tree-layer layer-two"></div>
+    <div class="tree-layer layer-one"></div>
+
+    <div class="trunk"></div>
+
+    <div class="ball b1" style="--color:#df4654"></div>
+    <div class="ball b2" style="--color:#eac778"></div>
+    <div class="ball b3" style="--color:#df4654"></div>
+    <div class="ball b4" style="--color:#eac778"></div>
+    <div class="ball b5" style="--color:#df4654"></div>
+    <div class="ball b6" style="--color:#eac778"></div>
+    <div class="ball b7" style="--color:#df4654"></div>
+
+    <div class="blink b1"></div>
+    <div class="blink b2"></div>
+    <div class="blink b3"></div>
+    <div class="blink b4"></div>
+
+    <div class="ground"></div>
+</div>
 
 <main>
-    <div class="content">
+    <div class="hero">
+
         <div class="eyebrow">
-            THE WINTER UPDATE HAS ARRIVED
+            A LITTLE WINTER MAGIC
         </div>
 
         <h1>
-            <span class="white">GILLA</span><br>
-            <span class="red">PC.</span>
+            <span class="first">GILLA</span><br>
+            <span class="second">PC.</span>
         </h1>
 
-        <p class="subtitle">
-            The Gilla experience, now on PC.
-            Jump in, explore the world, and play together.
-            Your next adventure starts here.
+        <p class="description">
+            Bring the Gilla experience to your PC.
+            Your next adventure is just one click away.
         </p>
 
-        <div class="updates">
-            <div class="update"><i></i> Lighting fixed</div>
-            <div class="update"><i></i> Full PC support</div>
-            <div class="update"><i></i> Smooth movement</div>
-        </div>
-
-        <a class="download"
-           href="https://github.com/Vexo-lol/Gilla-PC-by-vexo/releases/tag/v1.1.0">
-
-            DOWNLOAD GILLAPC
+        <a
+            class="download"
+            href="https://github.com/Vexo-lol/Gilla-PC-by-vexo/releases/download/v1.0.0/GillaPC.zip"
+            aria-label="Download GillaPC for Windows"
+        >
+            DOWNLOAD FOR WINDOWS
             <span class="arrow">↓</span>
         </a>
 
-        <div class="download-note">
-            WINDOWS PC · VERSION 1.1.0
+        <div class="file-info">
+            VERSION 1.0.0 &nbsp;·&nbsp; 1.2 GB &nbsp;·&nbsp; ZIP
         </div>
+
     </div>
 </main>
-
-<div class="bottom">
-    THE WINTER UPDATE
-</div>
 
 </body>
 </html>
